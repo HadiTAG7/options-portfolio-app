@@ -44,6 +44,7 @@ export function rowToPartner(row: PartnerRow): Partner {
     archivedAt: row.archived_at ?? null,
     email: row.email ?? null,
     phone: row.phone ?? null,
+    sect: row.sect === "sunni" ? "sunni" : "shia",
     gpFeesAccrued: safeNumber(row.gpFeesAccrued),
     profitTakenGross: safeNumber(row.profitTakenGross),
     profitReallocations: row.profitReallocations ?? [],

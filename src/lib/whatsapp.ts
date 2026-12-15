@@ -1,4 +1,5 @@
 import type { MonthlyReportData } from "@/lib/report-pdf";
+import type { PartnerSect } from "@/types";
 
 // The monthly report as a WhatsApp message. Built from the SAME
 // MonthlyReportData the email and the PDF use, so the three can never
@@ -98,6 +99,16 @@ export interface WhatsAppMessageOptions {
   // SAR per USD (the rate set in Settings). When set, net profit is also
   // given in riyals — the number partners think in.
   sarPerUsd?: number | null;
+  // The partner's sect, set in the edit-partner dialog. Only the opening
+  // praise line of a profitable month differs; absent reads as "shia".
+  sect?: PartnerSect | null;
+}
+
+// Opening line of a profitable month, worded for the partner's sect.
+function profitIntro(month: string, sect: PartnerSect | null | undefined): string {
+  return sect === "sunni"
+    ? `الحمد لله رب العالمين، وبفضل الله وتوفيقه تم تحقيق أرباح في شهر ${month}، وهذا ملخص التقرير:`
+    : `الحمد لله رب العالمين، وببركة محمد وآل محمد تم تحقيق أرباح في شهر ${month}، وهذا ملخص التقرير:`;
 }
 
 export function buildWhatsAppMessage(
@@ -106,6 +117,7 @@ export function buildWhatsAppMessage(
     isManager = false,
     requestDeadline = null,
     sarPerUsd = null,
+    sect = null,
   }: WhatsAppMessageOptions = {}
 ): string {
   const s = data.partnerSummary;
@@ -120,7 +132,7 @@ export function buildWhatsAppMessage(
   // line by template accident.
   const intro =
     s.netProfit > 0.005
-      ? `الحمد لله رب العالمين، وببركة محمد وآل محمد تم تحقيق أرباح في شهر ${month}، وهذا ملخص التقرير:`
+      ? profitIntro(month, sect)
       : `تقرير شهر ${month}:`;
   const deadline = requestDeadline ? arabicDayLabel(requestDeadline) : null;
 

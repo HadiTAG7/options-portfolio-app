@@ -4,12 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import { Pencil, Save, X, Percent } from "lucide-react";
 import { DatePicker } from "@/components/ui/date-picker";
 import { normalizeWhatsAppPhone } from "@/lib/whatsapp";
-import type { Partner } from "@/types";
+import type { Partner, PartnerSect } from "@/types";
 
 export interface PartnerEditPayload {
   name: string;
   email: string;
   phone: string;
+  sect: PartnerSect;
   managementFeePercent: number;
   entryDate: string; // YYYY-MM-DD
 }
@@ -30,6 +31,7 @@ export function EditPartnerDialog({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [sect, setSect] = useState<PartnerSect>("shia");
   const [feePercent, setFeePercent] = useState("");
   const [entryDate, setEntryDate] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -41,6 +43,7 @@ export function EditPartnerDialog({
     setName(partner.name ?? "");
     setEmail(partner.email ?? "");
     setPhone(partner.phone ?? "");
+    setSect(partner.sect === "sunni" ? "sunni" : "shia");
     setFeePercent(
       Number.isFinite(partner.managementFeeRate)
         ? String(partner.managementFeeRate)
@@ -94,6 +97,7 @@ export function EditPartnerDialog({
         name: trimmedName,
         email: email.trim(),
         phone: phone.trim(),
+        sect,
         managementFeePercent: fee,
         entryDate,
       });
@@ -198,6 +202,39 @@ export function EditPartnerDialog({
             />
             <p className="text-[10px] text-zinc-600">
               لفتح محادثة الشريك مباشرة عند إرسال التقرير الشهري بالواتساب.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+              المذهب{" "}
+              <span className="text-zinc-600">(صيغة رسالة الواتساب)</span>
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              {(
+                [
+                  ["shia", "شيعي"],
+                  ["sunni", "سني"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setSect(value)}
+                  disabled={submitting}
+                  aria-pressed={sect === value}
+                  className={`rounded-md border px-4 py-2.5 text-sm transition-colors disabled:opacity-50 ${
+                    sect === value
+                      ? "border-emerald-500 bg-emerald-500/10 text-white"
+                      : "border-zinc-800/70 bg-black/60 text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="text-[10px] text-zinc-600">
+              يغيّر سطر الحمد في رسالة الواتساب الشهرية فقط عند الربح.
             </p>
           </div>
 

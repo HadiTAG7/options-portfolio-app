@@ -103,6 +103,7 @@ export function WhatsAppReportsDialog({
             isManager: isManagerPartner(partner),
             requestDeadline: deadline || null,
             sarPerUsd,
+            sect: partner.sect,
           });
           const phone = normalizeWhatsAppPhone(partner.phone);
           return { partner, text, phone, link: whatsAppLink(phone, text) };

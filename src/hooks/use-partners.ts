@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/lib/supabase";
-import type { Partner } from "@/types";
+import type { Partner, PartnerSect } from "@/types";
 import { rowToPartner } from "@/lib/fund-rows";
 
 
@@ -185,6 +185,7 @@ export function usePartners() {
         name: string;
         email: string;
         phone: string;
+        sect: PartnerSect;
         managementFeePercent: number;
         entryDate: string; // YYYY-MM-DD
       }
@@ -195,6 +196,7 @@ export function usePartners() {
         name: payload.name,
         email: payload.email || null,
         phone: payload.phone || null,
+        sect: payload.sect,
         managementFeePercent: Number(payload.managementFeePercent),
         entry_date: payload.entryDate,
       };
@@ -220,6 +222,7 @@ export function usePartners() {
                 name: updatePayload.name,
                 email: updatePayload.email,
                 phone: updatePayload.phone,
+                sect: updatePayload.sect,
                 managementFeeRate: updatePayload.managementFeePercent,
                 entryDate: updatePayload.entry_date,
               }

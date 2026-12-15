@@ -15,6 +15,8 @@ export interface ProfitReallocation {
   grossByTrade: Record<string, number>;
 }
 
+export type PartnerSect = "shia" | "sunni";
+
 export interface Partner {
   profitReallocations?: ProfitReallocation[];
   id: string;
@@ -24,6 +26,10 @@ export interface Partner {
   // WhatsApp number as the GP typed it; normalised only when a link is
   // built (lib/whatsapp). Absent on partners saved before this existed.
   phone?: string | null;
+  // Picks the wording of the WhatsApp monthly message's opening line
+  // (lib/whatsapp). Absent on partners saved before this existed, which
+  // read as "shia" so their messages stay exactly as they were.
+  sect?: PartnerSect;
   avatarUrl?: string;
   initials: string;
   totalBalance: number;

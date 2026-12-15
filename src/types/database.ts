@@ -40,6 +40,7 @@ export interface Database {
           archived_at: string | null;
           email: string | null;
           phone?: string | null;
+          sect?: string | null;
           // Supabase Auth linkage (migration 013) — absent before it runs.
           auth_user_id?: string | null;
           // GP commission pot + partial-withdrawal offset. Firestore is
@@ -76,6 +77,7 @@ export interface Database {
           archived_at?: string | null;
           email?: string | null;
           phone?: string | null;
+          sect?: string | null;
           auth_user_id?: string | null;
           gpFeesAccrued?: number | null;
           profitTakenGross?: number | null;
